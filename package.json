@@ -1,0 +1,31 @@
+{
+  "name": "fishtank-qol",
+  "version": "v1.0.0",
+  "description": "Quality of life changes for Subway Builder: snapping toggle, dropdown search, layer hotkeys, track elevation editing and game rule tweaks.",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "concurrently --success first -k -n build,game -c blue,green \"vite build --watch\" \"tsx scripts/run.ts\"",
+    "dev:link": "tsx scripts/link.ts",
+    "dev:unlink": "tsx scripts/link.ts --unlink",
+    "typecheck": "tsc --noEmit",
+    "test": "node tests/rise-and-run.test.cjs"
+  },
+  "keywords": [
+    "subway-builder",
+    "mod"
+  ],
+  "author": "YellowAquarium",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^25.0.9",
+    "@types/react": "^19.2.9",
+    "concurrently": "^9.2.1",
+    "maplibre-gl": "^5.18.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vite": "npm:rolldown-vite@latest",
+    "vite-plugin-static-copy": "^3.0.0"
+  }
+}

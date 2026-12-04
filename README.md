@@ -1,2 +1,117 @@
-# fishtank-qol
-All quality of life modifications made to the game Subway Builder across all of my mods
+# Fishtank QOL
+
+The quality of life changes from Fishtank All-in-One, without any new trains or overlays.
+
+**Do not install this alongside Fishtank All-in-One, Japanese Trains, Strict Snap, Search Dropdowns, Layer Hotkeys or Rise & Run.** They already include these changes, so the snapping button, dropdown search, hotkeys and elevation panel would be added twice. Using it with other train packs, including Singaporean Trains, is fine.
+
+## Included
+
+<details>
+<summary>Strict Snap (v1.1.0)</summary>
+
+Click the magnet button in the top toolbar to toggle a 10x increase in track and route-waypoint snapping strength (10 px to 100 px), or hold Alt to apply it only while the key is held. The button starts off each time the game is launched.
+
+- The game already uses Alt as the road snap toggle, so road snapping flips while Alt is held. To avoid this, change `SNAP_HOLD_KEY` at the top of `src/features/strict-snap.ts` (for example to `Control`) and rebuild.
+- The tutorial uses a fixed 30 px track snap radius and ignores this setting.
+
+</details>
+
+<details>
+<summary>Search Dropdowns (v1.4.0)</summary>
+
+Makes long dropdowns usable: tall menus (such as the train type selector with train packs installed) get a scrollable height, and any menu with 8 or more options gets a search box pinned to the top so you can type to filter. On a route that already has stations, the "Change train type" panel gets a search box above its train cards; Enter switches to the first ready match and the arrow keys move between ready matches.
+
+</details>
+
+<details>
+<summary>Layer Hotkeys (v1.0.0)</summary>
+
+Switch the Track Visualization map layer from the keyboard:
+
+<table style="width: auto">
+<tr><th>Hotkey</th><th>Layer</th></tr>
+<tr><td>Ctrl+1</td><td>Default Tracks</td></tr>
+<tr><td>Ctrl+2</td><td>Track Speeds</td></tr>
+<tr><td>Ctrl+3</td><td>Track Elevations</td></tr>
+<tr><td>Ctrl+4</td><td>Track Types</td></tr>
+<tr><td>Ctrl+5</td><td>Track TPH</td></tr>
+</table>
+
+- Only one layer shows at a time, the same as the game's own panel.
+- Pressing the hotkey of the layer already showing goes back to Default Tracks.
+- The number pad keys work too, and Cmd works instead of Ctrl on a Mac.
+- Keypresses are ignored while typing in a text box.
+- The speed, elevation and TPH colours are rebuilt through a game function that isn't part of the official mod API. If a game update renames it, the hotkeys still switch layers, but those colours may only appear after your next track edit.
+
+</details>
+
+<details>
+<summary>Rise & Run (v1.1.0)</summary>
+
+Raise, lower or slope a stretch of existing track, live in game. Track either side of the stretch is ramped to meet it, at one constant grade that spills over into the next segments until it fits the grade limit. Open it with the trending-up button in the top toolbar.
+
+1. **Select by**
+   - **Track:** pick a start and an end on one track (click near a joint between segments). With **Include parallel tracks** on, tracks of the same type running alongside (within 30 m) are edited too.
+   - **Stations:** pick two stations; every track running between them is edited, including both stations.
+2. **Edit**
+   - **One height:** the whole stretch goes to one height.
+   - **Slope start to end:** a height at each end with a constant slope between. In station mode both stations stay flat at their own end heights.
+3. Optionally set **Max grade (%)**. The track type's own limit (`maxSlopePercentage`) always applies; your value can only be stricter.
+4. Press **Preview**. The stretch is highlighted cyan and the ramps orange; warnings show as red dots and in the panel.
+5. Press **Apply**. If there are warnings, Apply stays greyed out until you tick **Apply anyway**. **Undo** reverts the last edit.
+
+While picking, clicks on the map go to Rise & Run only, so they never draw track or open panels. Press Esc to cancel a pick.
+
+**Ramps:** every track leaving the edited stretch gets a ramp. The ramp takes the next segment; if reaching that segment's far end would be steeper than the limit, it takes the next one too, and so on. The whole ramp then gets one constant grade from the new height to the existing height at its far end. Example: 8 m of change with a 3% limit does not fit on a 200 m segment, so the ramp also takes the following 600 m segment, and all 800 m run at 1%.
+
+**Checks:**
+- Too steep inside the stretch: refused; change the heights or pick a longer stretch.
+- Junctions and track ends: a ramp stops at a junction or the end of the track and warns if it is still steeper than the limit there.
+- Stations: stations that are flat stay flat unless you accept the warning; stations that are already sloped can be re-sloped freely.
+- Loops: a ramp that runs back into the stretch leaves that side unchanged and warns.
+
+**Notes:**
+- Heights are in metres, the unit the game stores, even when the game shows feet.
+- After an edit the game is refreshed so grade speed limits, speeds, stations and the simulation update. Nothing is built or charged.
+- The game's own Undo does not cover these edits; use the Undo in the panel.
+- Needs Subway Builder 1.8.4 or newer; tested against 1.8.4.
+- The panel grows with its content, up to 900 px or the bottom of the screen. The game offers mods no way to resize floating panels, so Rise & Run sets the height of the panel's box directly; the size shown in the panel header is the game's own number and does not follow these changes.
+- `PICK_RADIUS_PX`, `PARALLEL_MAX_M`, `PARALLEL_MAX_ANGLE`, `PARALLEL_SAME_TYPE`, `MAX_RAMP_M`, `PANEL_MAX_HEIGHT` and `BUTTON_ICON` at the top of `src/features/rise-and-run.js` change the pick distance, the parallel track search, the longest ramp, the tallest the panel grows and the button icon.
+
+</details>
+
+## Game changes
+
+The mod changes these game settings:
+
+- Delay recovery: late trains can cut their dwell time to half
+- Maximum station grade: 2.5%
+- Route bullets: the route bullet display limit at stations is uncapped
+- Snapping: a toolbar button toggles 10x snapping strength, or hold Alt to apply it while held (10 px to 100 px)
+- Waiting: waiting between trains is no longer weighted above riding time for passenger route choice (wait multiplier 1.37 to 1)
+- Departure shift: leaving later than requested no longer counts against a route for passenger route choice (departure shift multiplier 0.4 to 0)
+- Dropdown search: long dropdowns get a search box, and the train type panel of a route with stations can be searched
+- Layer hotkeys: Ctrl+1 to Ctrl+5 switch the track visualization map layer
+- Track elevation editing: the Rise & Run panel raises, lowers or slopes a stretch of existing track
+
+These settings are applied as soon as the mod loads, before a save is opened.
+
+## Building
+
+```
+pnpm install --frozen-lockfile
+pnpm typecheck
+pnpm test
+pnpm build
+```
+
+`dist/` then holds the installable mod: `index.js`, `manifest.json`, `README.md` and `LICENSE`.
+
+| File | Contents |
+| --- | --- |
+| `src/main.ts` | Starts each part and applies the game rules |
+| `src/features/strict-snap.ts` | Strict Snap |
+| `src/features/search-dropdowns.ts` | Search Dropdowns |
+| `src/features/layer-hotkeys.ts` | Layer Hotkeys |
+| `src/features/rise-and-run.js` | Rise & Run |
+| `tests/rise-and-run.test.cjs` | Rise & Run engine test |
