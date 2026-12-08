@@ -1,17 +1,16 @@
 /**
  * Fishtank QOL for Subway Builder
- * The quality of life parts of Fishtank All-in-One, without any trains or overlays: Strict Snap, Search Dropdowns,
- * Layer Hotkeys, Rise & Run, and game and pathfinding rule changes. Each part starts on its own, so one failing does not stop
+ * The quality of life parts of Fishtank All-in-One, without any trains or overlays: Strict Snap, Layer Hotkeys,
+ * Rise & Run, and game and pathfinding rule changes. Each part starts on its own, so one failing does not stop
  * the others.
  */
 
 import { initStrictSnap } from './features/strict-snap';
-import { initSearchDropdowns } from './features/search-dropdowns';
 import { initLayerHotkeys } from './features/layer-hotkeys';
 import { initRiseAndRun } from './features/rise-and-run';
 
 const MOD_ID = 'fishtank-qol';
-const MOD_VERSION = 'v1.0.0';
+const MOD_VERSION = 'v1.0.1';
 const TAG = '[Fishtank QOL]';
 
 const api = window.SubwayBuilderAPI;
@@ -85,13 +84,6 @@ if (!api) {
     } catch (err) {
       console.error(`${TAG} Strict Snap failed to start:`, err);
       failed.add('Strict Snap');
-    }
-
-    try {
-      initSearchDropdowns();
-    } catch (err) {
-      console.error(`${TAG} Search Dropdowns failed to start:`, err);
-      failed.add('Search Dropdowns');
     }
 
     try {

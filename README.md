@@ -2,7 +2,7 @@
 
 The quality of life changes from Fishtank All-in-One, without any new trains or overlays.
 
-**Do not install this alongside Fishtank All-in-One, Japanese Trains, Strict Snap, Search Dropdowns, Layer Hotkeys or Rise & Run.** They already include these changes, so the snapping button, dropdown search, hotkeys and elevation panel would be added twice. Using it with other train packs, including Singaporean Trains, is fine.
+**Do not install this alongside Fishtank All-in-One, Japanese Trains, Strict Snap, Layer Hotkeys or Rise & Run.** They already include these changes, so the snapping button, hotkeys and elevation panel would be added twice. Using it with other train packs, including Singaporean Trains, is fine.
 
 ## Included
 
@@ -13,13 +13,6 @@ Click the magnet button in the top toolbar to toggle a 10x increase in track and
 
 - The game already uses Alt as the road snap toggle, so road snapping flips while Alt is held. To avoid this, change `SNAP_HOLD_KEY` at the top of `src/features/strict-snap.ts` (for example to `Control`) and rebuild.
 - The tutorial uses a fixed 30 px track snap radius and ignores this setting.
-
-</details>
-
-<details>
-<summary>Search Dropdowns (v1.4.0)</summary>
-
-Makes long dropdowns usable: tall menus (such as the train type selector with train packs installed) get a scrollable height, and any menu with 8 or more options gets a search box pinned to the top so you can type to filter. On a route that already has stations, the "Change train type" panel gets a search box above its train cards; Enter switches to the first ready match and the arrow keys move between ready matches.
 
 </details>
 
@@ -90,8 +83,7 @@ The mod changes these game settings:
 - Snapping: a toolbar button toggles 10x snapping strength, or hold Alt to apply it while held (10 px to 100 px)
 - Waiting: waiting between trains is no longer weighted above riding time for passenger route choice (wait multiplier 1.37 to 1)
 - Departure shift: leaving later than requested no longer counts against a route for passenger route choice (departure shift multiplier 0.4 to 0)
-- Dropdown search: long dropdowns get a search box, and the train type panel of a route with stations can be searched
-- Layer hotkeys: Ctrl+1 to Ctrl+5 switch the track visualization map layer
+- Layer hotkeys: Ctrl+1 to Ctrl+5 switch the track visualisation map layer
 - Track elevation editing: the Rise & Run panel raises, lowers or slopes a stretch of existing track
 
 These settings are applied as soon as the mod loads, before a save is opened.
@@ -111,7 +103,6 @@ pnpm build
 | --- | --- |
 | `src/main.ts` | Starts each part and applies the game rules |
 | `src/features/strict-snap.ts` | Strict Snap |
-| `src/features/search-dropdowns.ts` | Search Dropdowns |
 | `src/features/layer-hotkeys.ts` | Layer Hotkeys |
 | `src/features/rise-and-run.js` | Rise & Run |
 | `tests/rise-and-run.test.cjs` | Rise & Run engine test |
