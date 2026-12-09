@@ -1,7 +1,7 @@
 {
   "name": "fishtank-qol",
-  "version": "v1.0.1",
-  "description": "Quality of life changes for Subway Builder: snapping toggle, layer hotkeys, track elevation editing and game rule tweaks.",
+  "version": "v1.0.2",
+  "description": "Quality of life changes for Subway Builder: snapping toggle, layer hotkeys, track elevation editing, closing the track edit popup and game rule tweaks.",
   "main": "dist/index.js",
   "type": "module",
   "scripts": {

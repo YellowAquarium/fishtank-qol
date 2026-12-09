@@ -1,8 +1,8 @@
 {
     "id": "fishtank-qol",
     "name": "Fishtank QOL",
-    "description": "Quality of life changes for Subway Builder: snapping toggle, layer hotkeys, track elevation editing and game rule tweaks.",
-    "version": "1.0.1",
+    "description": "Quality of life changes for Subway Builder: snapping toggle, layer hotkeys, track elevation editing, closing the track edit popup and game rule tweaks.",
+    "version": "1.0.2",
     "author": {
         "name": "YellowAquarium",
         "url": "https://github.com/YellowAquarium"

@@ -2,7 +2,7 @@
 
 The quality of life changes from Fishtank All-in-One, without any new trains or overlays.
 
-**Do not install this alongside Fishtank All-in-One, Japanese Trains, Strict Snap, Layer Hotkeys or Rise & Run.** They already include these changes, so the snapping button, hotkeys and elevation panel would be added twice. Using it with other train packs, including Singaporean Trains, is fine.
+**Do not install this alongside Fishtank All-in-One, Japanese Trains, Strict Snap, Layer Hotkeys, Rise & Run or Close Track Edit.** They already include these changes, so the snapping button, hotkeys and elevation panel would be added twice. Using it with other train packs, including Singaporean Trains, is fine.
 
 ## Included
 
@@ -73,6 +73,21 @@ While picking, clicks on the map go to Rise & Run only, so they never draw track
 
 </details>
 
+<details>
+<summary>Close Track Edit (v1.0.0)</summary>
+
+The X on the "Track edit mode: service paused" popup ends the track edit session, instead of hiding the popup in the bottom bar while the session stays open. The game stays paused.
+
+- **Every route still has a path:** your track changes are kept and the session is committed exactly as Resume service would, without resuming.
+- **Some routes have no path:** you are asked to confirm first. Those routes stay suspended until you rebuild their track or delete them; the rest of the session is committed as above.
+- Either way, Undo changes for that edit is no longer available.
+- The bottom bar chip still hides and reopens the popup.
+- The X's tooltip still shows the game's own text ("Hide this panel").
+- Saves with suspended routes reopen the popup when loaded; this is the game's own check.
+- This uses a game function that isn't part of the official mod API. If a game update changes it, the X goes back to hiding the popup.
+
+</details>
+
 ## Game changes
 
 The mod changes these game settings:
@@ -85,6 +100,7 @@ The mod changes these game settings:
 - Departure shift: leaving later than requested no longer counts against a route for passenger route choice (departure shift multiplier 0.4 to 0)
 - Layer hotkeys: Ctrl+1 to Ctrl+5 switch the track visualisation map layer
 - Track elevation editing: the Rise & Run panel raises, lowers or slopes a stretch of existing track
+- Track edit popup: its X ends the track edit session instead of hiding the popup
 
 These settings are applied as soon as the mod loads, before a save is opened.
 
@@ -105,4 +121,5 @@ pnpm build
 | `src/features/strict-snap.ts` | Strict Snap |
 | `src/features/layer-hotkeys.ts` | Layer Hotkeys |
 | `src/features/rise-and-run.js` | Rise & Run |
+| `src/features/close-track-edit.ts` | Close Track Edit |
 | `tests/rise-and-run.test.cjs` | Rise & Run engine test |
