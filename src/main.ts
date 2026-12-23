@@ -11,7 +11,7 @@ import { initRiseAndRun } from './features/rise-and-run';
 import { initCloseTrackEdit } from './features/close-track-edit';
 
 const MOD_ID = 'fishtank-qol';
-const MOD_VERSION = 'v1.0.2';
+const MOD_VERSION = 'v1.0.3';
 const TAG = '[Fishtank QOL]';
 
 const api = window.SubwayBuilderAPI;
